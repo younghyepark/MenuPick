@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>설문 추천 결과</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* ✅ 카드 박스 테두리 색상 (인덱스 베이지 계열과 맞춤) */
+        .menu-card {
+            border: 2px solid #e67e22; /* 따뜻한 주황 포인트 컬러 */
+            border-radius: 8px;
+            padding: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ✅ 메뉴바 -->
+    <nav class="navbar">
+        <a href="/">홈</a>
+        <a href="/allMenu">전체 메뉴</a>
+        <a href="/addMenu">메뉴 추가</a>
+        <a href="/category">카테고리 메뉴보기</a>
+    </nav>
+
+    <!-- ✅ 헤더 -->
+    <header>
+        <h1>설문 추천 결과</h1>
+        <p>당신의 선택에 맞는 메뉴를 추천해드렸어요!</p>
+    </header>
+
+    <!-- ✅ 추천 결과 섹션 (section + box 적용) -->
+    <div class="section box">
+        <h2>'<span th:text="${selectedChoice}"></span>' 선택에 따른 추천 메뉴</h2>
+
+        <div th:if="${filteredMenus.isEmpty()}">
+            <p>추천 가능한 메뉴가 없습니다. 다른 선택지를 시도해보세요.</p>
+        </div>
+
+        <div th:each="menu : ${filteredMenus}" class="menu-card">
+            <h3 th:text="${menu.name}"></h3>
+            <p><strong>카테고리:</strong> <span th:text="${menu.category}"></span></p>
+            <p><strong>설명:</strong> <span th:text="${menu.description}"></span></p>
+            <p><strong>알레르기 성분:</strong>
+                <span th:if="${menu.allergens != null and !#strings.isEmpty(menu.allergens)}" th:text="${menu.allergens}"></span>
+                <span th:if="${menu.allergens == null or #strings.isEmpty(menu.allergens)}">없음</span>
+            </p>
+        </div>
+
+        <!-- ✅ 다시 설문하기 버튼 -->
+        <form action="/" method="get" style="margin-top: 20px; text-align:center;">
+            <button type="submit" class="category-btn">다시 설문하기</button>
+        </form>
+    </div>
+
+</body>
+</html>

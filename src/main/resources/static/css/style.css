@@ -1,0 +1,220 @@
+/* ──────────────────────────────── */
+/* ✅ 기본 설정 */
+/* ──────────────────────────────── */
+body {
+    font-family: sans-serif;
+    margin: 30px;
+    background-color: #ffffff;
+    color: #222;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* ──────────────────────────────── */
+/* ✅ 메뉴바 + 헤더 배경 통일 */
+/* ──────────────────────────────── */
+.navbar,
+header {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #ddd;
+}
+
+/* ✅ 메뉴바 */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 0;
+}
+.navbar a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background-color: #eee;
+    border: 1px solid #ccc;
+}
+.navbar a:hover { background-color: #ddd; }
+
+/* ✅ 헤더 */
+header {
+    text-align: center;
+    padding: 14px 8px 18px;
+    margin-bottom: 24px;
+}
+header h1 { font-size: 1.9em; font-weight: 600; color: #2c3e50; margin: 0; }
+header p { font-size: 0.95em; color: #666; margin: 4px 0 0; }
+
+/* ──────────────────────────────── */
+/* ✅ 공통 박스 스타일 */
+/* ──────────────────────────────── */
+.box {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fdfdfd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+
+/* ✅ 섹션 */
+.section {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fdfdfd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+
+/* ✅ 메뉴 카드 */
+.menu-card {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 20px;
+    box-sizing: border-box;
+}
+.menu-card h3 { margin-top: 0; color: #333; }
+.subtext { margin-top: 6px; font-size: 1em; color: #444; }
+.warning-text { font-size: 0.9em; color: red; margin-top: 8px; }
+
+/* ──────────────────────────────── */
+/* ✅ 폼 요소 */
+/* ──────────────────────────────── */
+form > * { margin-bottom: 20px; }
+input[type="text"], textarea, select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+label { display: block; font-weight: 500; margin-bottom: 6px; color: #333; }
+.inline-options, .allergy-options {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 20px;
+}
+.inline-options label, .allergy-options label {
+    display: flex; align-items: center; gap: 6px; font-size: 0.95em; color: #333;
+}
+
+/* ──────────────────────────────── */
+/* ✅ 버튼 */
+/* ──────────────────────────────── */
+button, .survey-btn, .category-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    margin: 5px;
+    background-color: #eee;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    text-decoration: none;   /* 밑줄 제거 */
+    color: #333;             /* 글자색 지정 */
+}
+
+button:hover, .survey-btn:hover, .category-btn:hover { background-color: #ddd; }
+.button-group { display: flex; gap: 10px; margin-top: 20px; justify-content: center; }
+
+/* 변형 버튼 */
+.category-btn.primary { background-color: #4CAF50; color: white; border: 1px solid #3e8e41; }
+.category-btn.primary:hover { background-color: #45a049; }
+.category-btn.secondary { background-color: #eee; color: #333; border: 1px solid #ccc; }
+.category-btn.secondary:hover { background-color: #ddd; }
+.category-btn.danger { background-color: #dc3545; color: white; border: 1px solid #b02a37; }
+.category-btn.danger:hover { background-color: #a71d2a; }
+
+/* 카테고리 버튼 색상 */
+.category-btn.korean { background-color: #f5b97a; color: #fff; border: 1px solid #d98c3f; }
+.category-btn.western { background-color: #7ac7b8; color: #fff; border: 1px solid #5aa89a; }
+.category-btn.japanese { background-color: #7a9ccf; color: #fff; border: 1px solid #5a7bb0; }
+.category-btn.snack { background-color: #ff6f91; color: #fff; border: 1px solid #d94c70; }
+.category-btn.fusion { background-color: #7e57c2; color: #fff; border: 1px solid #5e3c9e; }
+
+/* ✅ 카테고리 버튼 리스트 (가로 정렬) */
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 20px;
+}
+.category-list form { margin: 0; }
+
+/* ──────────────────────────────── */
+/* ✅ 테이블 */
+/* ──────────────────────────────── */
+.menu-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.menu-table th, .menu-table td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+.menu-table th { background-color: #f0f0f0; font-weight: 600; }
+.menu-table tr:nth-child(even) { background-color: #fafafa; }
+
+/* 카테고리별 강조 */
+.menu-table tr.korean { background-color: #fff3e6; border-left: 4px solid #f5b97a; }
+.menu-table tr.western { background-color: #e6f7f5; border-left: 4px solid #7ac7b8; }
+.menu-table tr.japanese { background-color: #e8ecf9; border-left: 4px solid #7a9ccf; }
+.menu-table tr.snack { background-color: #ffe4ec; border-left: 4px solid #ff6f91; }
+.menu-table tr.fusion { background-color: #ede7f6; border-left: 4px solid #7e57c2; }
+
+/* 범례 */
+.color-legend { text-align: center; font-size: 0.9em; margin: 10px 0 20px; color: #555; }
+.legend-box { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 3px; vertical-align: middle; }
+.legend-box.korean { background-color: #f5b97a; }
+.legend-box.western { background-color: #7ac7b8; }
+.legend-box.japanese { background-color: #7a9ccf; }
+.legend-box.snack { background-color: #ff6f91; }
+.legend-box.fusion { background-color: #7e57c2; }
+
+/* ──────────────────────────────── */
+/* ✅ 카드 뽑기 추천 */
+/* ──────────────────────────────── */
+.card-container { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+.card { width: 120px; height: 180px; perspective: 1000px; cursor: pointer; position: relative; }
+.card-front, .card-back {
+    width: 100%; height: 100%; position: absolute;
+    backface-visibility: hidden; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; border: 1px solid #ccc; border-radius: 8px; transition: transform 0.6s;
+}
+.card-front { background: #eee; color: #333; }
+.card-back { transform: rotateY(180deg); }
+
+/* 카드 색상별 */
+.card-red .card-back { background: #e74c3c; color: white; }
+.card-blue .card-back { background: #3498db; color: white; }
+.card-green .card-back { background: #2ecc71; color: white; }
+.card-yellow .card-back { background: #f1c40f; color: #333; }
+
+/* 뒤집기 효과 */
+.card.flipped .card-front { transform: rotateY(180deg); }
+.card.flipped .card-back { transform: rotateY(0deg); }
+
+/* 결과 및 다시 뽑기 버튼 */
+#retry {
+    display: none; /* 처음엔 숨김 */
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#result-container {
+    text-align: center;   /* 결과 전체 가운데 정렬 */
+    margin-top: 20px;
+}
+
+#result {
+    display: inline-block; /* 결과 블록을 가운데에 맞추기 */
+    text-align: center;    /* 내부 텍스트도 가운데 정렬 */
+}
+
+/* ✅ 일반 랜덤 결과도 가운데 정렬 */
+#random-result {
+    text-align: center;   /* 결과 텍스트 가운데 정렬 */
+    margin-top: 20px;
+}
+
+#random-retry {
+    display: none;        /* 처음엔 숨김 */
+    margin-top: 10px;
+    text-align: center;   /* 버튼도 가운데 정렬 */
+}

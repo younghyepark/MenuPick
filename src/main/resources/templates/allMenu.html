@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>전체 메뉴 보기</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ✅ 메뉴바 -->
+<nav class="navbar">
+    <a href="/">홈</a>
+    <a href="/allMenu">전체 메뉴</a>
+    <a href="/addMenu">메뉴 추가</a>
+    <a href="/category">카테고리 메뉴보기</a>
+</nav>
+
+<!-- ✅ 헤더 -->
+<header>
+    <h1>전체 메뉴 보기</h1>
+    <p>등록된 모든 메뉴를 한눈에 확인하고 상세 정보를 열람할 수 있어요.</p>
+</header>
+
+<!-- ✅ 홈으로 가기 버튼 (헤더 아래 중앙 배치) -->
+<div style="text-align:center; margin:20px 0;">
+    <a href="/" class="category-btn">홈으로 가기</a>
+</div>
+
+<!-- ✅ 색상 범례 -->
+<p class="color-legend">
+    <span class="legend-box korean"></span> 한식 &nbsp
+    <span class="legend-box western"></span> 양식 &nbsp
+    <span class="legend-box japanese"></span> 일식 &nbsp 
+    <span class="legend-box snack"></span> 분식 &nbsp
+    <span class="legend-box fusion"></span> 퓨전
+</p>
+
+<!-- ✅ 전체 메뉴 테이블 -->
+<div class="section">
+    <h2>전체 메뉴 목록</h2>
+
+    <table class="menu-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>메뉴 이름</th>
+                <th>카테고리</th>
+                <th>알레르기</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="menu : ${menuList}"
+                th:classappend="${menu.category == '한식' ? 'korean' :
+                                (menu.category == '양식' ? 'western' :
+                                (menu.category == '중식' ? 'chinese' :
+                                (menu.category == '일식' ? 'japanese' :
+                                (menu.category == '분식' ? 'snack' :
+                                (menu.category == '퓨전' ? 'fusion' : '')))))}">
+                <td>
+                    <a th:href="@{'/menu/' + ${menu.id}}" th:text="${menu.id}"></a>
+                </td>
+                <td th:text="${menu.name}"></td>
+                <td th:text="${menu.category}"></td>
+                <td>
+                    <span th:if="${menu.allergens != null and !#strings.isEmpty(menu.allergens)}"
+                          th:text="${menu.allergens}"></span>
+                    <span th:if="${menu.allergens == null or #strings.isEmpty(menu.allergens)}">없음</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

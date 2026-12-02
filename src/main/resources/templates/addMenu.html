@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>메뉴 추가</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- ✅ 오류 메시지 alert 처리 -->
+    <script th:if="${error != null}">
+        alert("[[${error}]]");
+    </script>
+
+    <!-- ✅ 클라이언트 유효성 검사 및 등록 확인 -->
+    <script>
+        function validateSurvey() {
+            const requiredGroups = [
+                'type', 'calorieLevel', 'speed', 'priceLevel', 'spiciness', 'diningStyle', 'emotionalIntent'
+            ];
+
+            for (let name of requiredGroups) {
+                const options = document.getElementsByName(name);
+                const isChecked = Array.from(options).some(opt => opt.checked);
+                if (!isChecked) {
+                    alert("모든 항목을 선택해주세요.");
+                    return false;
+                }
+            }
+
+            return confirm("알레르기 성분을 체크하지 않을 시, '없음'으로 등록됩니다.\n메뉴를 등록하시겠습니까?");
+        }
+    </script>
+
+    <!-- ✅ 메뉴바 -->
+    <nav class="navbar">
+        <a href="/">홈</a>
+        <a href="/allMenu">전체 메뉴</a>
+        <a href="/addMenu">메뉴 추가</a>
+        <a href="/category">카테고리 메뉴보기</a>
+    </nav>
+
+    <!-- ✅ 사이트 헤더 -->
+    <header>
+        <h1>메뉴 등록</h1>
+        <p>새로운 메뉴를 추가하고 추천 시스템을 풍성하게 만들어보세요!</p>
+    </header>
+
+    <!-- ✅ 메뉴 추가 폼 (section + box 적용) -->
+    <div class="section box">
+        <h2>메뉴 추가</h2>
+
+        <form action="/addMenu" method="post" onsubmit="return validateSurvey();">
+            <label>메뉴 이름</label><br>
+            <input type="text" name="name" required><br><br>
+
+            <label>카테고리</label><br>
+            <select name="category" required>
+                <option value="">-- 선택하세요 --</option>
+                <option value="한식">한식</option>
+                <option value="일식">일식</option>
+                <option value="양식">양식</option>
+                <option value="중식">중식</option>
+                <option value="분식">분식</option>
+                <option value="퓨전">퓨전</option>
+            </select><br><br>
+
+            <label>설명</label><br>
+            <textarea name="description" rows="4" cols="40" required></textarea><br><br>
+
+            <label>알레르기 성분</label><br>
+            <div class="allergy-options">
+                <label><input type="checkbox" name="allergenOptions" value="우유" /> 우유</label>
+                <label><input type="checkbox" name="allergenOptions" value="계란" /> 계란</label>
+                <label><input type="checkbox" name="allergenOptions" value="밀" /> 밀</label>
+                <label><input type="checkbox" name="allergenOptions" value="대두" /> 대두</label>
+                <label><input type="checkbox" name="allergenOptions" value="생선" /> 생선</label>
+                <label><input type="checkbox" name="allergenOptions" value="갑각류" /> 갑각류</label>
+                <p class="warning-text"> ※ 체크된 항목이 없으면 '없음'으로 간주됩니다.</p>
+            </div>
+            <br>
+
+            <!-- ✅ 미니 설문 필드 -->
+            <label>메뉴 타입</label><br>
+            <div class="inline-options">
+                <label><input type="radio" name="type" value="soup"> 국물 요리</label>
+                <label><input type="radio" name="type" value="rice"> 메인 요리(국물 제외)</label>
+            </div>
+
+            <label>칼로리 수준</label><br>
+            <div class="inline-options">
+                <label><input type="radio" name="calorieLevel" value="low"> 저칼로리</label>
+                <label><input type="radio" name="calorieLevel" value="medium"> 중간칼로리</label>
+                <label><input type="radio" name="calorieLevel" value="high"> 고칼로리</label>
+            </div>
+
+            <label>조리 속도</label><br>
+            <div class="inline-options">
+                <label><input type="radio" name="speed" value="fast"> 빠른 요리</label>
+                <label><input type="radio" name="speed" value="slow"> 느긋한 요리</label>
+            </div>
+
+            <label>가격대</label><br>
+            <div class="inline-options">
+                <label><input type="radio" name="priceLevel" value="cheap"> 저렴한 메뉴</label>
+                <label><input type="radio" name="priceLevel" value="premium"> 프리미엄 메뉴</label>
+            </div>
+
+            <label>맛 성향</label><br>
+            <div class="inline-options">
+                <label><input type="radio" name="spiciness" value="spicy"> 매운 메뉴</label>
+                <label><input type="radio" name="spiciness" value="sweet"> 달콤한 메뉴</label>
+                <label><input type="radio" name="spiciness" value="clean"> 담백한 메뉴</label>
+            </div>
+
+            <label>추천 대상</label><br>
+            <div class="inline-options">
+                <label><input type="radio" name="diningStyle" value="solo"> 혼밥하기 좋은 메뉴</label>
+                <label><input type="radio" name="diningStyle" value="group"> 여럿이 나눠 먹기 좋은 메뉴</label>
+            </div>
+
+            <label>식사 목적</label><br>
+            <div class="inline-options">
+                <label><input type="radio" name="emotionalIntent" value="refresh"> 기분 전환이 되는 메뉴</label>
+                <label><input type="radio" name="emotionalIntent" value="recovery"> 몸을 회복시켜주는 메뉴</label>
+            </div>
+
+            <!-- ✅ 버튼 그룹 -->
+            <div class="button-group">
+                <button type="submit" class="category-btn primary">등록</button>
+                <button type="button" class="category-btn secondary" onclick="location.href='/allMenu'">취소</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

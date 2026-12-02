@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>메뉴 수정</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- ✅ 오류 메시지 alert 처리 -->
+    <script th:if="${error != null}">
+        alert("[[${error}]]");
+    </script>
+
+    <!-- ✅ 클라이언트 유효성 검사 -->
+    <script>
+        function validateSurvey() {
+            const requiredGroups = [
+                'type', 'calorieLevel', 'speed', 'priceLevel', 'spiciness', 'diningStyle', 'emotionalIntent'
+            ];
+            for (let name of requiredGroups) {
+                const options = document.querySelectorAll(`input[name="${name}"]`);
+                const isChecked = Array.from(options).some(opt => opt.checked);
+                if (!isChecked) {
+                    alert("모든 항목을 선택해주세요.");
+                    return false;
+                }
+            }
+            return confirm("알레르기 성분을 체크하지 않을 시, '없음'으로 등록됩니다.\n수정한 내용을 저장하시겠습니까?");
+        }
+    </script>
+
+    <!-- ✅ 메뉴바 -->
+    <nav class="navbar">
+        <a href="/">홈</a>
+        <a href="/allMenu">전체 메뉴</a>
+        <a href="/addMenu">메뉴 추가</a>
+        <a href="/category">카테고리 메뉴보기</a>
+    </nav>
+
+    <!-- ✅ 헤더 -->
+    <header>
+        <h1>메뉴 수정</h1>
+        <p>기존 메뉴 정보를 확인하고 필요한 내용을 수정해주세요.</p>
+    </header>
+
+    <!-- ✅ 수정 폼 섹션 (section + box 적용) -->
+    <div class="section box">
+        <h2>메뉴 수정</h2>
+
+        <form th:action="@{/menu/update/{id}(id=${menu.id})}" method="post" onsubmit="return validateSurvey();">
+            <input type="hidden" name="id" th:value="${menu.id}" />
+
+            <label>메뉴 이름</label>
+            <input type="text" name="name" th:value="${menu.name}" required>
+
+            <label>카테고리</label>
+            <select name="category" required>
+                <option th:each="cat : ${categories}"
+                        th:value="${cat}"
+                        th:text="${cat}"
+                        th:selected="${menu != null and cat == menu.category}"></option>
+            </select>
+
+            <label>설명</label>
+            <textarea name="description" rows="4" required th:text="${menu.description}"></textarea>
+
+            <label>알레르기 성분</label>
+            <div class="allergy-options">
+                <label><input type="checkbox" name="allergenOptions" value="우유" th:checked="${menu.allergens != null and #strings.contains(menu.allergens, '우유')}"> 우유</label>
+                <label><input type="checkbox" name="allergenOptions" value="계란" th:checked="${menu.allergens != null and #strings.contains(menu.allergens, '계란')}"> 계란</label>
+                <label><input type="checkbox" name="allergenOptions" value="밀" th:checked="${menu.allergens != null and #strings.contains(menu.allergens, '밀')}"> 밀</label>
+                <label><input type="checkbox" name="allergenOptions" value="대두" th:checked="${menu.allergens != null and #strings.contains(menu.allergens, '대두')}"> 대두</label>
+                <label><input type="checkbox" name="allergenOptions" value="생선" th:checked="${menu.allergens != null and #strings.contains(menu.allergens, '생선')}"> 생선</label>
+                <label><input type="checkbox" name="allergenOptions" value="갑각류" th:checked="${menu.allergens != null and #strings.contains(menu.allergens, '갑각류')}"> 갑각류</label>
+                <p class="warning-text"> ※ 체크된 항목이 없으면 '없음'으로 간주됩니다.</p>
+            </div>
+
+            <label>메뉴 타입</label>
+            <div class="inline-options">
+                <label><input type="radio" name="type" value="soup" th:checked="${menu.type == 'soup'}"> 국물 요리</label>
+                <label><input type="radio" name="type" value="rice" th:checked="${menu.type == 'rice'}"> 메인 요리(국물 제외)</label>
+            </div>
+
+            <label>칼로리 수준</label>
+            <div class="inline-options">
+                <label><input type="radio" name="calorieLevel" value="low" th:checked="${menu.calorieLevel == 'low'}"> 저칼로리</label>
+                <label><input type="radio" name="calorieLevel" value="medium" th:checked="${menu.calorieLevel == 'medium'}"> 중간 칼로리</label>
+                <label><input type="radio" name="calorieLevel" value="high" th:checked="${menu.calorieLevel == 'high'}"> 고칼로리</label>
+            </div>
+
+            <label>조리 속도</label>
+            <div class="inline-options">
+                <label><input type="radio" name="speed" value="fast" th:checked="${menu.speed == 'fast'}"> 빠른 요리</label>
+                <label><input type="radio" name="speed" value="slow" th:checked="${menu.speed == 'slow'}"> 느긋한 요리</label>
+            </div>
+
+            <label>가격대</label>
+            <div class="inline-options">
+                <label><input type="radio" name="priceLevel" value="cheap" th:checked="${menu.priceLevel == 'cheap'}"> 저렴한 메뉴</label>
+                <label><input type="radio" name="priceLevel" value="premium" th:checked="${menu.priceLevel == 'premium'}"> 프리미엄 메뉴</label>
+            </div>
+
+            <label>맛 성향</label>
+            <div class="inline-options">
+                <label><input type="radio" name="spiciness" value="spicy" th:checked="${menu.spiciness == 'spicy'}"> 매운 메뉴</label>
+                <label><input type="radio" name="spiciness" value="sweet" th:checked="${menu.spiciness == 'sweet'}"> 달콤한 메뉴</label>
+                <label><input type="radio" name="spiciness" value="clean" th:checked="${menu.spiciness == 'clean'}"> 담백한 메뉴</label>
+            </div>
+
+            <label>추천 대상</label>
+            <div class="inline-options">
+                <label><input type="radio" name="diningStyle" value="solo" th:checked="${menu.diningStyle == 'solo'}"> 혼밥하기 좋은 메뉴</label>
+                <label><input type="radio" name="diningStyle" value="group" th:checked="${menu.diningStyle == 'group'}"> 여럿이 나눠 먹기 좋은 메뉴</label>
+            </div>
+
+            <label>식사 목적</label>
+            <div class="inline-options">
+                <label><input type="radio" name="emotionalIntent" value="refresh" th:checked="${menu.emotionalIntent == 'refresh'}"> 기분 전환이 되는 메뉴</label>
+                <label><input type="radio" name="emotionalIntent" value="recovery" th:checked="${menu.emotionalIntent == 'recovery'}"> 몸을 회복시켜주는 메뉴</label>
+            </div>
+
+            <!-- ✅ 버튼 그룹 -->
+            <div class="button-group">
+                <button type="submit" class="category-btn primary">수정 완료</button>
+                <a th:href="@{/menu/{id}(id=${menu.id})}" class="category-btn secondary">취소</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

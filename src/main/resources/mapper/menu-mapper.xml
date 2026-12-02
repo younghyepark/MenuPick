@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="Menu">
+
+    <!-- ✅ 전체 메뉴 조회 -->
+    <select id="getAllMenus" resultType="com.example.demo.dto.MenuDTO">
+        SELECT
+            id, name, category, description, allergens,
+            type, calorie_level AS calorieLevel,
+            speed, price_level AS priceLevel,
+            spiciness, dining_style AS diningStyle,
+            emotional_intent AS emotionalIntent
+        FROM menu
+    </select>
+
+    <!-- ✅ 단일 추천 메뉴 조회 -->
+    <select id="getRecommendedMenuById" parameterType="int" resultType="com.example.demo.dto.MenuDTO">
+        SELECT
+            id, name, category, description, allergens,
+            type, calorie_level AS calorieLevel,
+            speed, price_level AS priceLevel,
+            spiciness, dining_style AS diningStyle,
+            emotional_intent AS emotionalIntent
+        FROM menu
+        WHERE id = #{id}
+    </select>
+
+    <!-- ✅ 메뉴 삽입 -->
+    <insert id="save" parameterType="com.example.demo.dto.MenuDTO">
+        INSERT INTO menu (
+            name, category, description, allergens,
+            type, calorie_level, speed, price_level,
+            spiciness, dining_style, emotional_intent
+        )
+        VALUES (
+            #{name}, #{category}, #{description}, #{allergens},
+            #{type}, #{calorieLevel}, #{speed}, #{priceLevel},
+            #{spiciness}, #{diningStyle}, #{emotionalIntent}
+        )
+    </insert>
+
+    <!-- ✅ 메뉴 상세 조회 -->
+    <select id="detail" parameterType="int" resultType="com.example.demo.dto.MenuDTO">
+        SELECT
+            id, name, category, description, allergens,
+            type, calorie_level AS calorieLevel,
+            speed, price_level AS priceLevel,
+            spiciness, dining_style AS diningStyle,
+            emotional_intent AS emotionalIntent
+        FROM menu
+        WHERE id = #{id}
+    </select>
+
+    <!-- ✅ 메뉴 수정 -->
+    <update id="update" parameterType="com.example.demo.dto.MenuDTO">
+        UPDATE menu
+        SET
+            name = #{name},
+            category = #{category},
+            description = #{description},
+            allergens = #{allergens},
+            type = #{type},
+            calorie_level = #{calorieLevel},
+            speed = #{speed},
+            price_level = #{priceLevel},
+            spiciness = #{spiciness},
+            dining_style = #{diningStyle},
+            emotional_intent = #{emotionalIntent}
+        WHERE id = #{id}
+    </update>
+
+    <!-- ✅ 메뉴 삭제 -->
+    <delete id="delete" parameterType="int">
+        DELETE FROM menu
+        WHERE id = #{id}
+    </delete>
+
+    <!-- ✅ 카테고리별 메뉴 조회 -->
+    <select id="getMenuByCategory" parameterType="string" resultType="com.example.demo.dto.MenuDTO">
+        SELECT
+            id, name, category, description, allergens,
+            type, calorie_level AS calorieLevel,
+            speed, price_level AS priceLevel,
+            spiciness, dining_style AS diningStyle,
+            emotional_intent AS emotionalIntent
+        FROM menu
+        WHERE category = #{category}
+    </select>
+
+    <!-- ✅ 전체 카테고리 목록 조회 -->
+    <select id="getCategories" resultType="string">
+        SELECT DISTINCT category
+        FROM menu
+        ORDER BY category ASC
+    </select>
+
+    <!-- ✅ 미니 설문 기반 필터링 -->
+    <select id="getMenusByType" parameterType="string" resultType="com.example.demo.dto.MenuDTO">
+        SELECT * FROM menu WHERE type = #{type}
+    </select>
+
+    <select id="getMenusByCalorieLevel" parameterType="string" resultType="com.example.demo.dto.MenuDTO">
+        SELECT * FROM menu WHERE calorie_level = #{level}
+    </select>
+
+    <select id="getMenusBySpeed" parameterType="string" resultType="com.example.demo.dto.MenuDTO">
+        SELECT * FROM menu WHERE speed = #{speed}
+    </select>
+
+    <select id="getMenusByPriceLevel" parameterType="string" resultType="com.example.demo.dto.MenuDTO">
+        SELECT * FROM menu WHERE price_level = #{level}
+    </select>
+
+    <select id="getMenusBySpiciness" parameterType="string" resultType="com.example.demo.dto.MenuDTO">
+        SELECT * FROM menu WHERE spiciness = #{taste}
+    </select>
+
+    <select id="getMenusByDiningStyle" parameterType="string" resultType="com.example.demo.dto.MenuDTO">
+        SELECT * FROM menu WHERE dining_style = #{style}
+    </select>
+
+    <select id="getMenusByEmotionalIntent" parameterType="string" resultType="com.example.demo.dto.MenuDTO">
+        SELECT * FROM menu WHERE emotional_intent = #{intent}
+    </select>
+
+</mapper>

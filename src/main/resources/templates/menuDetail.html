@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>메뉴 상세보기</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* ✅ 카드 박스 테두리 강조 (인덱스 핑크 계열과 맞춤) */
+        .menu-card {
+            border: 2px solid #ff6f91; /* 핑크 포인트 컬러 */
+            border-radius: 8px;
+            padding: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ✅ 메뉴바 -->
+    <nav class="navbar">
+        <a href="/">홈</a>
+        <a href="/allMenu">전체 메뉴</a>
+        <a href="/addMenu">메뉴 추가</a>
+        <a href="/category">카테고리 메뉴보기</a>
+    </nav>
+
+    <!-- ✅ 헤더 -->
+    <header>
+        <h1 th:text="${menu.name} + ' 상세 정보'">메뉴 상세보기</h1>
+        <p th:text="'선택하신 메뉴 ' + ${menu.name} + '에 대한 상세 정보를 확인해보세요.'"></p>
+    </header>
+
+    <!-- ✅ 카드 스타일 상세 정보 (section + box 적용) -->
+    <div class="section box">
+        <div class="menu-card">
+            <h3 th:text="${menu.name}">메뉴 이름</h3>
+
+            <p><strong>카테고리:</strong> <span th:text="${menu.category}"></span></p>
+            <p><strong>설명:</strong> <span th:text="${menu.description}"></span></p>
+
+            <p><strong>알레르기 성분:</strong>
+                <span th:if="${menu.allergens != null and !#strings.isEmpty(menu.allergens)}" th:text="${menu.allergens}"></span>
+                <span th:if="${menu.allergens == null or #strings.isEmpty(menu.allergens)}">없음</span>
+            </p>
+
+            <p><strong>메뉴 타입:</strong>
+                <span th:if="${menu.type == 'soup'}">국물 요리</span>
+                <span th:if="${menu.type == 'rice'}">메인 요리(국물 제외)</span>
+            </p>
+
+            <p><strong>칼로리 수준:</strong>
+                <span th:if="${menu.calorieLevel == 'low'}">저칼로리</span>
+                <span th:if="${menu.calorieLevel == 'medium'}">중간 칼로리</span>
+                <span th:if="${menu.calorieLevel == 'high'}">고칼로리</span>
+            </p>
+
+            <p><strong>조리 속도:</strong>
+                <span th:if="${menu.speed == 'fast'}">빠른 조리</span>
+                <span th:if="${menu.speed == 'slow'}">느긋한 조리</span>
+            </p>
+
+            <p><strong>가격대:</strong>
+                <span th:if="${menu.priceLevel == 'cheap'}">저렴한 가격</span>
+                <span th:if="${menu.priceLevel == 'premium'}">프리미엄 가격</span>
+            </p>
+
+            <p><strong>맛 성향:</strong>
+                <span th:if="${menu.spiciness == 'spicy'}">매운맛</span>
+                <span th:if="${menu.spiciness == 'sweet'}">달콤한맛</span>
+                <span th:if="${menu.spiciness == 'clean'}">담백함</span>
+            </p>
+
+            <p><strong>추천 대상:</strong>
+                <span th:if="${menu.diningStyle == 'solo'}">혼밥용</span>
+                <span th:if="${menu.diningStyle == 'group'}">여럿이 함께</span>
+            </p>
+
+            <p><strong>식사 목적:</strong>
+                <span th:if="${menu.emotionalIntent == 'refresh'}">기분 전환이 되는 메뉴</span>
+                <span th:if="${menu.emotionalIntent == 'recovery'}">몸을 회복시켜주는 메뉴</span>
+            </p>
+        </div>
+
+        <!-- ✅ 버튼 그룹 -->
+        <div class="button-group">
+            <a th:href="@{/menu/update/{id}(id=${menu.id})}" class="category-btn">수정</a>
+            <a th:href="@{/menu/delete/{id}(id=${menu.id})}" class="category-btn danger"
+               onclick="return confirm('정말로 삭제하시겠습니까?');">삭제</a>
+            <a href="/allMenu" class="category-btn">전체 메뉴 보기</a>
+        </div>
+    </div>
+
+</body>
+</html>
